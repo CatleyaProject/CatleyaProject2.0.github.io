@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- ================= META ================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catleya - Moda Consciente</title>
+
+  <!-- ================= FUENTES ================= -->
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="main-header">
+    <div class="logo-container">
+      <img src="img/Recurso 15-8.png" alt="Logo Catleya">
+    </div>
+
+    <nav class="top-nav">
+      <a href="#about">Sobre nosotros</a>
+      <a href="#products">Productos</a>
+      <a href="#contact">Contactos</a>
+      <a href="#" class="user-icon">
+        <img src="img/personita-8.png">
+      </a>
+    </nav>
+  </header>
+
+  <!-- ================= FRANJA ================= -->
+<section class="concept-nav franja-1">
+    <div class="infite-text">
+        <div class="text-group">
+            <span>Moda consciente</span>
+            <span>Moda lenta</span>
+            <span>Moda sustentable</span>
+        </div>
+    </div>
+</section>
+  <!-- ================= HERO ================= -->
+  <section class="hero-section">
+    <div class="hero-image-box">
+      <img src="img/Recurso 12-8.png" alt="Nueva Colección">
+      <img src="img/Recurso 11-8.png" alt="Nueva Colección">
+       <a href="#products" class="hero-button">
+            <img src="img/Recurso 17-8.png" alt="Descubrir colección">
+       </a>
+    </div>
+  </section>
+
+  <!-- ================= FRANJA ================= -->
+<section class="concept-nav franja-2">
+    <div class="infite-text">
+        <div class="text-group">
+            <span>Moda consciente</span>
+            <span>Moda lenta</span>
+            <span>Moda sustentable</span>
+        </div>
+    </div>
+</section>
+  <!-- ================= PRODUCTOS ================= -->
+<section id="products" class="productos-grid">
+
+    <!-- PRODUCTO 1 -->
+    <div class="producto-visor"
+        data-price="1000$"
+        data-images='["img/ropa 1,1.jfif","img/ropa 1,2.jfif"]'>
+        <div class="producto-precio">1000$</div>
+        <div class="producto-imagen">
+            <img src="img/ropa 1.jpeg" alt="Producto 1">
+        </div>
+    </div>
+
+    <!-- PRODUCTO 2 -->
+    <div class="producto-visor"
+        data-price="1200$"
+        data-images='["img/ropa 2,1.jfif","img/ropa 2,2.jfif"]'>
+        <div class="producto-precio">1200$</div>
+        <div class="producto-imagen">
+            <img src="img/ropa 2.jpeg" alt="Producto 2">
+        </div>
+    </div>
+
+    <!-- PRODUCTO 3 -->
+    <div class="producto-visor"
+        data-price="1500$"
+        data-images='["img/ropa 3,1.jfif","img/ropa 3,2.jfif"]'>
+        <div class="producto-precio">1500$</div>
+        <div class="producto-imagen">
+            <img src="img/ropa 3.jpeg" alt="Producto 3">
+        </div>
+    </div>
+
+    <!-- PRODUCTO 4 -->
+    <div class="producto-visor"
+        data-price="900$"
+        data-images='["img/ropa 4,1.jfif","img/ropa 4,2.jfif"]'>
+        <div class="producto-precio">900$</div>
+        <div class="producto-imagen">
+            <img src="img/ropa 4.jpeg" alt="Producto 4">
+        </div>
+    </div>
+
+    <!-- PRODUCTO 5 -->
+    <div class="producto-visor"
+        data-price="1100$"
+        data-images='["img/ropa 5,1.jfif","img/ropa 5,2.jfif"]'>
+        <div class="producto-precio">1100$</div>
+        <div class="producto-imagen">
+            <img src="img/ropa 5.jpeg" alt="Producto 5">
+        </div>
+    </div>
+
+    <!-- PRODUCTO 6 -->
+    <div class="producto-visor"
+        data-price="1300$"
+        data-images='["img/ropa 6,1.jfif","img/ropa 6,2.jfif"]'>
+        <div class="producto-precio">1300$</div>
+        <div class="producto-imagen">
+            <img src="img/ropa 6.jpeg" alt="Producto 6">
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ================= VISOR AMPLIADO ================= -->
+
+<div class="visor-modal" id="visorModal">
+
+    <!-- BOTÓN CERRAR -->
+    <button class="visor-cerrar" id="cerrarVisor" aria-label="Cerrar">
+        &times;
+    </button>
+
+    <!-- CONTENEDOR DEL PRODUCTO Y FLECHAS -->
+    <div class="visor-contenido">
+
+        <button class="visor-flecha visor-anterior" id="imagenAnterior">
+            <img src="img/Recurso 24-8.png" alt="Flecha izquierda">
+        </button>
+
+        <div class="visor-producto">
+
+            <div class="visor-precio" id="visorPrecio">
+                1000$
+            </div>
+
+            <div class="visor-imagen">
+                <img id="imagenActual" src="" alt="Producto seleccionado">
+            </div>
+
+        </div>
+
+        <button class="visor-flecha visor-siguiente" id="imagenSiguiente">
+            <img src="img/Recurso 23-8.png" alt="Flecha derecha">
+        </button>
+
+    </div>
+
+    <!-- BOTONES INFERIORES: FUERA DE visor-contenido -->
+    <div class="visor-acciones">
+
+        <button class="visor-accion" aria-label="Favoritos">
+            <img src="img/Recurso 25-8.png" alt="Favoritos">
+        </button>
+
+        <button class="visor-accion" aria-label="Agregar al carrito">
+            <img src="img/Recurso 26-8.png" alt="Agregar al carrito">
+        </button>
+
+        <button class="visor-accion" aria-label="Volver arriba"
+                onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <img src="img/Recurso 27-8.png" alt="Volver arriba">
+        </button>
+
+    </div>
+
+</div>
+
+  <!-- ================= FRANJA ================= -->
+<section class="concept-nav franja-3">
+    <div class="infite-text">
+        <div class="text-group">
+            <span>Moda consciente</span>
+            <span>Moda lenta</span>
+            <span>Moda sustentable</span>
+        </div>
+    </div>
+</section>
+<!-- ================= SOBRE NOSOTROS ================= -->
+
+<section id="about" class="about-section">
+
+    <!-- PARTE SUPERIOR -->
+    <div class="about-image-bg">
+
+        <img
+            src="img/Recurso 772-8.png"
+            class="about-titulo"
+            alt="Sobre nosotros"
+        >
+
+    </div>
+
+    <!-- PARTE INFERIOR -->
+    <div class="about-text-content">
+
+        <img
+            src="img/Recurso 771-8.png"
+            class="about-texto"
+            alt="Descripción de Catleya"
+        >
+
+    </div>
+
+</section>
+  <!-- ================= FRANJA ================= -->
+<section class="concept-nav franja-4">
+    <div class="infite-text">
+        <div class="text-group">
+            <span>Moda consciente</span>
+            <span>Moda lenta</span>
+            <span>Moda sustentable</span>
+        </div>
+    </div>
+</section>
+  <!-- ================= MISIÓN Y VISIÓN ================= -->
+  <section class="mision-vision">
+
+    <div class="box-mision">
+        <img src="img/Recurso 29-8.png" alt="mision">
+    </div>
+
+    <div class="box-vision">
+        <img src="img/Recurso 30-8.png" alt="vision">
+    </div>
+
+  </section>
+
+  <!-- ================= FRANJA ================= -->
+<section class="concept-nav franja-5">
+    <div class="infite-text">
+        <div class="text-group">
+            <span>Moda consciente</span>
+            <span>Moda lenta</span>
+            <span>Moda sustentable</span>
+        </div>
+    </div>
+</section>
+<!-- ================= CREAR CONCIENCIA ================= -->
+
+<section id="awareness" class="awareness-section">
+
+    <!-- TÍTULO -->
+    <div class="awareness-title">
+        <img src="img/Recurso 54-8.png" alt="Crear conciencia">
+    </div>
+
+    <!-- PÁRRAFO -->
+    <div class="awareness-description">
+        <img src="img/Recurso 77-8.png" alt="Descripción de Crear Conciencia">
+    </div>
+
+    <!-- CARTAS -->
+    <div class="awareness-content">
+
+        <div class="awareness-card">
+            <img src="img/Recurso 91-8.png" alt="Recurso 1">
+        </div>
+
+        <div class="awareness-card">
+            <img src="img/Recurso 99-8.png" alt="Recurso 2">
+        </div>
+
+    </div>
+
+</section>
+  <!-- ================= FRANJA ================= -->
+<section class="concept-nav franja-6">
+    <div class="infite-text">
+        <div class="text-group">
+            <span>Moda consciente</span>
+            <span>Moda lenta</span>
+            <span>Moda sustentable</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SOMOS ================= -->
+
+<section class="somos-section">
+
+    <div class="new-section-background">
+
+        <img 
+            src="img/Recurso 666.png" 
+            alt="somos"
+            class="somos-section-text"
+        >
+
+    </div>
+
+</section>
+
+  <!-- ================= FRANJA ================= -->
+<section class="concept-nav franja-7">
+    <div class="infite-text">
+        <div class="text-group">
+            <span>Moda consciente</span>
+            <span>Moda lenta</span>
+            <span>Moda sustentable</span>
+        </div>
+    </div>
+</section>
+  <!-- ================= CONTACTO ================= -->
+  <section id="contact" class="contact-section">
+
+    <div class="contact-image-bg"></div>
+
+    <div class="contact-info">
+        <img src="img/Recurso 51.png" alt="Contacto">
+    </div>
+
+  </section>
+
+  <!-- ================= JS ================= -->
+  <script src="script.js"></script>
+
+</body>
+</html>
