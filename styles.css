@@ -256,6 +256,10 @@ body {
     padding: 30px 15px;
 }
 
+.visor-modal {
+    --visor-ancho: min(440px, 75vw, calc((100dvh - 230px) * 0.75));
+}
+
 .visor-modal.activo {
     display: flex;
 }
@@ -288,7 +292,7 @@ body {
 }
 
 .visor-producto {
-    width: min(440px, 65vw);
+    width: var(--visor-ancho);
     display: flex;
     flex-direction: column;
 }
@@ -314,7 +318,8 @@ body {
 
 .visor-imagen {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 3 / 4;
+    background: #fff;
     border: 2px solid #F5E0E5;
     overflow: hidden;
 }
@@ -322,7 +327,7 @@ body {
 .visor-imagen img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
     display: block;
 }
@@ -360,7 +365,7 @@ body {
 /* ICONOS INFERIORES */
 
 .visor-acciones {
-    width: min(440px, 65vw);
+    width: var(--visor-ancho);
 
     display: flex;
     flex-direction: row;
