@@ -789,12 +789,6 @@ body {
     display: block;
 }
 
-
-/* =====================================================
-   RESPONSIVE CATLEYA  (v2, ajustado a las imágenes reales)
-   Enlazar DESPUÉS de styles.css
-===================================================== */
-
 html, body { overflow-x: hidden; }
 img { max-width: 100%; }
 .visor-modal { height: 100dvh; }
