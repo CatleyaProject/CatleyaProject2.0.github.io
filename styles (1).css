@@ -1,0 +1,961 @@
+/* =========================
+   VARIABLES
+========================= */
+:root {
+  --color-pink-light: #F5E0E5;
+  --color-dark-brown: #4A4040;
+  --color-white: #FFFFFF;
+}
+
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--color-dark-brown);
+  background-color: var(--color-white);
+  margin-top: 50px;
+}
+
+/* =========================
+   HEADER
+========================= */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 50px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 20px;
+  background-color: var(--color-white);
+  border-bottom: 1px solid rgb(181, 182, 91);
+  z-index: 100;
+}
+
+.logo-container img {
+  height: 30px;
+}
+
+.top-nav a {
+  color: rgb(181, 182, 91);
+  font-family: 'fuenteF', sans-serif;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 400;
+}
+
+/* =========================
+   FRANJAS
+========================= */
+.concept-nav {
+    width: 100%;
+    overflow: hidden;
+    background-color: #F5E0E5;
+    padding: 3px 0;
+}
+
+.infite-text {
+    display: flex;
+    width: max-content;
+    animation: movimiento-infinito 30s linear infinite;
+}
+
+.text-group {
+    display: flex;
+    flex-shrink: 0;
+    gap: 20px;
+    padding-right: 20px;
+}
+
+.text-group span {
+    color: #b5b65b;
+    white-space: nowrap;
+    font-size: 25px;
+    font-family: 'DLight', sans-serif;
+}
+
+@keyframes movimiento-infinito {
+    to {
+        transform: translateX(-50%);
+    }
+}
+/* =========================
+   COLORES DE LAS FRANJAS
+========================= */
+
+/* FRANJA 1 */
+.franja-1 {
+    background-color: #F5E0E5;
+}
+
+.franja-1 .text-group span {
+    color: #B5B65B;
+}
+
+/* FRANJAS 2, 4 Y 5 */
+.franja-2,
+.franja-4,
+.franja-5 {
+    background-color: #B5B65B;
+}
+
+.franja-2 .text-group span,
+.franja-4 .text-group span,
+.franja-5 .text-group span {
+    color: #FFFFFF;
+}
+
+/* FRANJAS 3, 6 Y 7 */
+.franja-3,
+.franja-6,
+.franja-7 {
+    background-color: #FFFFFF;
+}
+
+.franja-3 .text-group span,
+.franja-6 .text-group span,
+.franja-7 .text-group span {
+    color: #B5B65B;
+}
+
+/* =========================
+   SUPERPOSICIÓN FRANJA 7
+========================= */
+
+.franja-6 {
+    position: relative;
+    z-index: 5;
+    margin-bottom: -35px;
+}
+
+.contact-section {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero-section {
+    width: 100%;
+    min-height: 700px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgb(181, 182, 91);
+    background-image: url('img/Recurso 13-8.png');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.hero-image-box {
+    position: relative;
+    width: 100%;
+    min-height: 700px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* PRIMERA IMAGEN */
+.hero-image-box > img:nth-child(1) {
+    display: block;
+    width: 55vw;
+    height: auto;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* SEGUNDA IMAGEN */
+.hero-image-box > img:nth-child(2) {
+    display: block;
+    width: 35vw;
+    height: auto;
+    margin-top: 2%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* BOTÓN CON IMAGEN */
+.hero-image-box .hero-button {
+    display: block;
+    width: 8vw;
+    margin-top: 20px;
+
+    position: relative;
+    z-index: 3;
+
+    transition: transform 0.3s ease;
+}
+
+/* IMAGEN DEL BOTÓN */
+.hero-image-box .hero-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    pointer-events: none;
+}
+
+/* EFECTO HOVER */
+.hero-image-box .hero-button:hover {
+    transform: scale(1.08);
+}
+/* =========================
+   FUENTES
+========================= */
+@font-face {
+  font-family: 'DLight';
+  src: url('Fonts/Dosis-Light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'fuente m-v';
+  src: url('Fonts/JosefinSans-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'fuenteF';
+  src: url('Fonts/JosefinSans-VariableFont_wght.ttf') format('truetype');
+}
+
+/* ================= VISOR MODAL ================= */
+
+.visor-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #B5B65B;
+    z-index: 9999;
+
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    overflow-y: auto;
+    padding: 30px 15px;
+}
+
+.visor-modal.activo {
+    display: flex;
+}
+
+/* BOTÓN CERRAR */
+
+.visor-cerrar {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: none;
+    border: none;
+    color: #F5E0E5;
+    font-size: 50px;
+    font-weight: 300;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* PRODUCTO Y FLECHAS */
+
+.visor-contenido {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.visor-producto {
+    width: min(440px, 65vw);
+    display: flex;
+    flex-direction: column;
+}
+
+/* PRECIO */
+
+.visor-precio {
+    width: 100%;
+    height: 64px;
+    background-color: #F5E0E5;
+    color: #B5B65B;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'DLight', sans-serif;
+    font-size: 45px;
+    font-weight: 300;
+}
+
+/* IMAGEN */
+
+.visor-imagen {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 2px solid #F5E0E5;
+    overflow: hidden;
+}
+
+.visor-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+/* FLECHAS */
+
+.visor-flecha {
+    position: absolute;
+    top: 43%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.visor-flecha img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    display: block;
+}
+
+.visor-flecha:hover {
+    transform: scale(1.2);
+}
+
+.visor-anterior {
+    left: 5%;
+}
+
+.visor-siguiente {
+    right: 5%;
+}
+
+/* ICONOS INFERIORES */
+
+.visor-acciones {
+    width: min(440px, 65vw);
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 20px;
+}
+
+.visor-accion {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: none;
+    border: none;
+    padding: 8px;
+
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.visor-accion img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+.visor-accion:hover {
+    transform: scale(1.15);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .visor-producto {
+        width: 75vw;
+    }
+
+    .visor-precio {
+        height: 55px;
+        font-size: 35px;
+    }
+
+    .visor-flecha img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .visor-anterior {
+        left: 1%;
+    }
+
+    .visor-siguiente {
+        right: 1%;
+    }
+
+    .visor-acciones {
+        width: 75vw;
+        margin-top: 15px;
+    }
+
+    .visor-accion {
+        width: 45px;
+        height: 45px;
+    }
+
+    .visor-cerrar {
+        top: 5px;
+        right: 12px;
+        font-size: 40px;
+    }
+}
+
+/* =========================
+   PRODUCTOS
+========================= */
+.productos-grid {
+    width: max-content;
+    max-width: none;
+    margin: 150px auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 220px);
+    gap: 100px;
+}
+
+/* VISOR INDIVIDUAL */
+.producto-visor {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0;
+}
+
+/* FRANJA DEL PRECIO */
+.producto-precio {
+    width: 100%;
+    height: 40px;
+    background-color: rgb(181, 182, 91);
+    color:#F5E0E5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'DLight', sans-serif;
+    font-size: clamp(20px, 3vw, 50px);
+    font-weight: 200;
+}
+
+/* CUERPO CUADRADO */
+.producto-imagen {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #F5E0E5;
+    padding: 4px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* IMAGEN DEL PRODUCTO */
+.producto-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+/* =========================
+   SOBRE NOSOTROS
+========================= */
+
+.about-section {
+    width: 100%;
+    background-color: #fae0ec;
+}
+
+/* FOTOGRAFÍA SUPERIOR */
+.about-image-bg {
+    position: relative;
+    width: 100%;
+    height: 700px;
+
+    background-image: url("img/Recurso 777_1.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* TÍTULO */
+.about-titulo {
+    position: absolute;
+    width: 850px;
+    height: auto;
+
+    left: 50%;
+    bottom: 40%;
+    transform: translateX(-50%);
+}
+
+.about-text-content {
+    position: relative;
+    width: 100%;
+    min-height: 0;
+    height: 60px;
+
+    background-color: #fae0ec;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* TEXTO INFERIOR */
+.about-texto {
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    display: block;
+
+    transform: translateY(-150px);
+}
+/* =========================
+   MISIÓN - VISIÓN
+========================= */
+
+.mision-vision {
+    position: relative;
+    width: 100%;
+    min-height: 700px;
+
+    background-color: #FFFFFF;
+
+    overflow: hidden;
+}
+
+/* CONTENEDOR MISIÓN */
+.box-mision {
+    position: absolute;
+
+    top: 80px;
+    left: 10%;
+}
+
+/* IMAGEN MISIÓN */
+.box-mision img {
+    width: 400px;
+    height: auto;
+    display: block;
+}
+
+/* CONTENEDOR VISIÓN */
+.box-vision {
+    position: absolute;
+
+    bottom: 80px;
+    right: 10%;
+}
+
+/* IMAGEN VISIÓN */
+.box-vision img {
+    width: 400px;
+    height: auto;
+    display: block;
+}
+/* =========================
+   CREAR CONCIENCIA
+========================= */
+
+.awareness-section {
+    width: 100%;
+    min-height: 700px;
+
+    background: url("img/Recurso 92-8.png") center top / cover no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 60px 5%;
+}
+
+/* =========================
+   TÍTULO
+========================= */
+
+.awareness-title {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+    margin-bottom: 200px;
+}
+
+.awareness-title img {
+    width: 750px;
+    max-width: 90%;
+    height: auto;
+    display: block;
+
+    transform: translateY(80px);
+}
+/* =========================
+   PÁRRAFO
+========================= */
+
+.awareness-description {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+    margin-bottom: 20px;
+}
+
+.awareness-description img {
+    width: 700px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =========================
+   CARTAS
+========================= */
+
+.awareness-content {
+    width: 100%;
+    max-width: 1800px;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    gap: 100px;
+
+    margin-top: 0;
+}
+
+/* CADA CARTA */
+.awareness-card {
+    width: 35%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.awareness-card img {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    display: block;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 650px) {
+
+    .awareness-section {
+        padding: 40px 5%;
+    }
+
+    .awareness-title img {
+        width: 85%;
+    }
+
+    .awareness-description {
+        margin-bottom: 60px;
+    }
+
+    .awareness-description img {
+        width: 100%;
+    }
+
+    .awareness-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .awareness-card {
+        width: 75%;
+    }
+
+}
+
+/* ================= SOMOS ================= */
+
+.somos-section {
+    width: 100%;
+    min-height: 700px;
+
+    background-image: url("img/Recurso 667.png");
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.somos-section-background {
+    width: 100%;
+    min-height: 700px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.somos-section-text {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 650px) {
+    .somos-section {
+        min-height: 350px;
+    }
+
+    .somos-section-background {
+        min-height: 350px;
+    }
+
+    .somos-section-text {
+        width: 75%;
+    }
+}
+
+/* =========================
+   CONTACTO
+========================= */
+.contact-section {
+  position: relative;
+}
+
+.contact-image-bg {
+  min-height: 700px;
+  background: url('img/Recurso\ 50.png') center top/cover no-repeat;
+}
+
+.contact-info {
+    position: absolute;
+
+    top: 80px;      
+    left: 750px;    
+
+    width: 400px;   
+}
+
+.contact-info img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* =====================================================
+   RESPONSIVE CATLEYA  (v2, ajustado a las imágenes reales)
+   Enlazar DESPUÉS de styles.css
+===================================================== */
+
+html, body { overflow-x: hidden; }
+img { max-width: 100%; }
+.visor-modal { height: 100dvh; }
+
+/* Textos reales que solo se ven en celular */
+.about-texto-movil,
+.awareness-texto-movil { display: none; }
+
+/* =========================
+   TABLET (hasta 900px)
+========================= */
+@media (max-width: 900px) {
+  .productos-grid {
+    width: 90%;
+    margin: 80px auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+  .mision-vision { min-height: 600px; }
+  .box-mision img, .box-vision img { width: 300px; }
+  .about-image-bg { height: 500px; }
+  .about-titulo { width: 80%; }
+
+  /* la foto ocupa el 46% izquierdo; el texto va en la parte olivo */
+  .contact-info {
+    left: 48%;
+    transform: none;
+    width: 48%;
+  }
+}
+
+/* =========================
+   CELULAR (hasta 650px)
+========================= */
+@media (max-width: 650px) {
+
+  /* ---------- HEADER ---------- */
+  .main-header { padding: 8px 10px; }
+  .logo-container img { height: 24px; }
+  .top-nav { display: flex; align-items: center; }
+  .top-nav a { margin-left: 10px; font-size: 12px; }
+  .top-nav .user-icon img { height: 18px; width: auto; display: block; }
+
+  /* ---------- FRANJAS ---------- */
+  .text-group span { font-size: 16px; }
+  .text-group { gap: 14px; padding-right: 14px; }
+  .franja-6 { margin-bottom: -15px; }
+
+  /* ---------- HERO ---------- */
+  .hero-section, .hero-image-box { min-height: 480px; }
+  .hero-image-box > img:nth-child(1) { width: 88vw; }
+  .hero-image-box > img:nth-child(2) { width: 65vw; margin-top: 4%; }
+  .hero-image-box .hero-button { width: 24vw; min-width: 90px; margin-top: 16px; }
+
+  /* ---------- PRODUCTOS ---------- */
+  .productos-grid {
+    width: calc(100% - 30px);
+    margin: 50px auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .producto-precio { height: 32px; font-size: 18px; }
+
+  /* ---------- SOBRE NOSOTROS ----------
+     La foto (Recurso 777_1) es 58% foto y 42% rosa:
+     se muestra completa, sin recortar. */
+  .about-image-bg {
+    height: auto;
+    aspect-ratio: 2563 / 1360;
+    background-size: 100% 100%;
+  }
+  .about-titulo {
+    width: 90%;
+    bottom: auto;
+    top: 29%;
+    transform: translate(-50%, -50%);
+  }
+  .about-text-content {
+    height: auto;
+    padding: 5px 22px 35px;
+    margin: 0;
+  }
+  .about-texto { display: none; }          /* la imagen de texto es ilegible en celular */
+  .about-texto-movil {
+    display: block;
+    transform: none;
+    font-family: 'fuenteF', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: justify;
+    color: #8F8A5E;
+  }
+
+  /* ---------- MISIÓN Y VISIÓN ---------- */
+  .mision-vision {
+    min-height: 0;
+    padding: 40px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+  .mision-vision { align-items: stretch; }
+  .box-mision, .box-vision { position: static; width: 78%; max-width: 340px; }
+  .box-mision { align-self: flex-start; }   /* misión a la izquierda */
+  .box-vision { align-self: flex-end; }     /* visión a la derecha, como en escritorio */
+  .box-mision img, .box-vision img { width: 100%; }
+
+  /* ---------- CREAR CONCIENCIA ----------
+     El fondo 92-8 se reparte por porcentaje y no funciona al alargarse
+     la sección; se reemplaza por franja rosa fija + olivo. */
+  .awareness-section {
+    min-height: 0;
+    padding: 0 5% 40px;
+    background: linear-gradient(to bottom, #FAE0EC 0, #FAE0EC 130px, #B5B65B 130px);
+  }
+  .awareness-title {
+    height: 130px;
+    margin: 0;
+    align-items: center;
+  }
+  .awareness-title img { width: 85%; transform: none; }
+  .awareness-description { margin: 30px 0; }
+  .awareness-description img { display: none; }
+  .awareness-texto-movil {
+    display: block;
+    font-family: 'DLight', sans-serif;
+    font-size: 18px;
+    line-height: 1.4;
+    text-align: center;
+    color: #FAE0EC;
+  }
+  .awareness-content { flex-direction: column; gap: 25px; }
+  .awareness-card { width: 100%; }
+  .awareness-card img { max-width: 420px; width: 100%; }
+
+  /* ---------- SOMOS ----------
+     La foto 667 es 2566x1445: se respeta su proporción para no deformarla. */
+  .somos-section {
+    min-height: 0;
+    aspect-ratio: 2566 / 1445;
+    background-size: 100% 100%;
+  }
+  .somos-section-background { min-height: 0; }
+  .somos-section-text { width: 72%; }
+
+  /* ---------- CONTACTO ----------
+     Se apila: foto arriba, datos abajo sobre fondo olivo. */
+  .contact-section { background-color: #B5B65B; }
+  .contact-image-bg {
+    min-height: 0;
+    aspect-ratio: 1180 / 1360;          /* solo la mitad con la foto */
+    background-size: 217% auto;         /* 2564 / 1180 */
+    background-position: left top;
+  }
+  .contact-info {
+    position: static;
+    transform: none;
+    width: 100%;
+    padding: 30px 20px 45px;
+  }
+  .contact-info img { width: 85%; max-width: 340px; margin: 0 auto; }
+}
